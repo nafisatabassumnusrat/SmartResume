@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=venom&height=280&color=0F2027,203A43,2C5364&text=Smart%20Resume&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Build%20Professional%20Resumes%20in%20Minutes&descAlignY=60&descSize=20"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=300&color=gradient&text=%20SmartResume&reversal=true&animation=scaleIn"/>
 </p>
 
 # 📄 Smart Resume
@@ -76,7 +76,7 @@ Example:
 ![Home](image.png)
 ![Template](image-2.png)
 ![Builder](<Screenshot 2026-03-09 165735.png>)
-![Footer](image-3.png)
+![Footer](image-4.png)
 
 ---
 
