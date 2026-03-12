@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Resume Builder</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236C63FF'/%3E%3Crect x='14' y='12' width='36' height='44' rx='4' fill='white'/%3E%3Crect x='20' y='19' width='20' height='3' rx='1.5' fill='%236C63FF'/%3E%3Crect x='20' y='26' width='24' height='2.5' rx='1.2' fill='%23C4C0FF'/%3E%3Crect x='20' y='32' width='24' height='2.5' rx='1.2' fill='%23C4C0FF'/%3E%3Crect x='20' y='38' width='16' height='2.5' rx='1.2' fill='%23C4C0FF'/%3E%3Ccircle cx='47' cy='47' r='10' fill='%236C63FF'/%3E%3Cpath d='M43 47 L46 50 L51 44' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/> -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nova+Cut&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="fas fa-file-alt"></i></span>
+      <span class="brand-name">Smart<span class="gradient-text"><strong>Resume</strong></span></span>
+    </div>
+    <div class="nav-actions">
+      <a href="#builder" class="nav-link">Builder</a>
+      <a href="#templates" class="nav-link">Templates</a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="toggle-track">
+          <span class="toggle-thumb">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+          </span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> AI-Powered Builder</div>
+        <h1 class="hero-title">
+          Create Your<br/>
+          <span class="gradient-text">Professional</span><br/>
+          Resume
+        </h1>
+        <p class="hero-desc">
+          Build a stunning, job-ready resume in minutes. Real-time preview, multiple templates, and instant PDF export — all in one place.
+        </p>
+        <div class="hero-cta">
+          <a href="#builder" class="btn-primary">
+            <i class="fas fa-rocket"></i> Start Building
+          </a>
+          <a href="#templates" class="btn-outline">
+            <i class="fas fa-th-large"></i><span class="gradient-text"> View Templates</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>6</strong><span>Templates</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>PDF</strong><span>Export</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>Live</strong><span>Preview</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-illustration">
+          <div class="illustration-card main-card">
+            <div class="card-header-line"></div>
+            <div class="card-avatar"><i class="fas fa-user"></i></div>
+            <div class="card-lines">
+              <div class="line l1"></div>
+              <div class="line l2"></div>
+              <div class="line l3"></div>
+              <div class="line l4"></div>
+              <div class="line l5"></div>
+            </div>
+            <div class="card-section">
+              <div class="section-label">Skills</div>
+              <div class="skill-tags">
+                <span>Design</span><span>React</span><span>Python</span>
+              </div>
+            </div>
+            <div class="card-section">
+              <div class="section-label">Experience</div>
+              <div class="line exp1"></div>
+              <div class="line exp2"></div>
+            </div>
+          </div>
+          <!-- Floating elements -->
+          <div class="float-badge badge-1"><i class="fas fa-check-circle"></i> ATS Friendly</div>
+          <div class="float-badge badge-2"><i class="fas fa-download"></i> PDF Ready</div>
+          <div class="float-badge badge-3"><i class="fas fa-palette"></i> 6 Templates</div>
+          <div class="orbit-dot dot1"></div>
+          <div class="orbit-dot dot2"></div>
+          <div class="orbit-dot dot3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="var(--bg-secondary)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATES SECTION ===== -->
+  <section class="templates-section" id="templates">
+    <div class="section-header">
+      <span class="section-tag"><span class="gradient-text">Template</span></span>
+      <h2 class="section-title">Choose Your <span class="gradient-text">Style</span></h2>
+      <p class="section-desc">Pick from 6 professional templates — switch anytime, preview updates instantly</p>
+    </div>
+    <div class="template-cards">
+
+      <!-- 1. Modern -->
+      <div class="template-card active" data-template="modern" onclick="setTemplate('modern')">
+        <div class="template-preview modern-preview">
+          <div class="tp-accent-bar"></div>
+          <div class="tp-header">
+            <div class="tp-avatar"></div>
+            <div class="tp-info"><div class="tp-name"></div><div class="tp-title"></div></div>
+          </div>
+          <div class="tp-body">
+            <div class="tp-line"></div><div class="tp-line short"></div>
+            <div class="tp-line"></div><div class="tp-line medium"></div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Modern</span>
+          <span class="template-badge active-badge">Active</span>
+        </div>
+      </div>
+
+      <!-- 2. Minimal -->
+      <div class="template-card" data-template="minimal" onclick="setTemplate('minimal')">
+        <div class="template-preview minimal-preview">
+          <div class="tp-top-border"></div>
+          <div class="tp-header-min"><div class="tp-name-lg"></div><div class="tp-title-sm"></div></div>
+          <div class="tp-divider"></div>
+          <div class="tp-body">
+            <div class="tp-line"></div><div class="tp-line short"></div>
+            <div class="tp-line"></div><div class="tp-line medium"></div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Minimal</span>
+          <span class="template-tag">Clean</span>
+        </div>
+      </div>
+
+      <!-- 3. Creative -->
+      <div class="template-card" data-template="creative" onclick="setTemplate('creative')">
+        <div class="template-preview creative-preview">
+          <div class="tp-sidebar">
+            <div class="tp-avatar-sm"></div>
+            <div class="tp-side-lines"><div class="tp-sline"></div><div class="tp-sline short"></div></div>
+          </div>
+          <div class="tp-main">
+            <div class="tp-line"></div><div class="tp-line short"></div>
+            <div class="tp-line"></div><div class="tp-line medium"></div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Creative</span>
+          <span class="template-tag">Bold</span>
+        </div>
+      </div>
+
+      <!-- 4. Professional -->
+      <div class="template-card" data-template="professional" onclick="setTemplate('professional')">
+        <div class="template-preview professional-preview">
+          <div class="tp-prof-top">
+            <div class="tp-prof-name"></div>
+            <div class="tp-prof-title"></div>
+            <div class="tp-prof-contact"><div class="tp-pc"></div><div class="tp-pc"></div></div>
+          </div>
+          <div class="tp-prof-body">
+            <div class="tp-prof-section"><div class="tp-ps-label"></div><div class="tp-line medium"></div><div class="tp-line short"></div></div>
+            <div class="tp-prof-section"><div class="tp-ps-label"></div><div class="tp-line"></div><div class="tp-line short"></div></div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Professional</span>
+          <span class="template-tag">Corporate</span>
+        </div>
+      </div>
+
+      <!-- 5. Compact -->
+      <div class="template-card" data-template="compact" onclick="setTemplate('compact')">
+        <div class="template-preview compact-preview">
+          <div class="tp-cmp-header">
+            <div class="tp-cmp-dot"></div>
+            <div class="tp-cmp-info"><div class="tp-cmp-name"></div><div class="tp-cmp-title"></div></div>
+          </div>
+          <div class="tp-cmp-grid">
+            <div class="tp-cmp-col">
+              <div class="tp-cmp-label"></div>
+              <div class="tp-line short"></div><div class="tp-line medium"></div>
+            </div>
+            <div class="tp-cmp-col">
+              <div class="tp-cmp-label"></div>
+              <div class="tp-line medium"></div><div class="tp-line short"></div>
+            </div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Compact</span>
+          <span class="template-tag">Dense</span>
+        </div>
+      </div>
+
+      <!-- 6. Elegant -->
+      <div class="template-card" data-template="elegant" onclick="setTemplate('elegant')">
+        <div class="template-preview elegant-preview">
+          <div class="tp-el-header">
+            <div class="tp-el-avatar"></div>
+            <div class="tp-el-center">
+              <div class="tp-el-name"></div>
+              <div class="tp-el-rule"></div>
+              <div class="tp-el-title"></div>
+            </div>
+          </div>
+          <div class="tp-body" style="margin-top:8px;">
+            <div class="tp-line medium"></div><div class="tp-line short"></div>
+            <div class="tp-line"></div>
+          </div>
+        </div>
+        <div class="template-meta">
+          <span class="template-name">Elegant</span>
+          <span class="template-tag">Classic</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== BUILDER SECTION ===== -->
+  <section class="builder-section" id="builder">
+    <div class="builder-header">
+      <span class="section-tag"><span class="gradient-text">Resume Builder</span></span>
+      <h2 class="section-title">Build Your <span class="gradient-text">Resume</span> </h2>
+    </div>
+
+    <!-- Customization Bar -->
+    <div class="customization-bar">
+      <div class="custom-group">
+        <label><i class="fas fa-palette"></i> Accent Color</label>
+        <div class="color-swatches">
+          <button class="swatch active" data-color="#6C63FF" style="background:#6C63FF" onclick="setAccentColor('#6C63FF',this)"></button>
+          <button class="swatch" data-color="#0EA5E9" style="background:#0EA5E9" onclick="setAccentColor('#0EA5E9',this)"></button>
+          <button class="swatch" data-color="#10B981" style="background:#10B981" onclick="setAccentColor('#10B981',this)"></button>
+          <button class="swatch" data-color="#F59E0B" style="background:#F59E0B" onclick="setAccentColor('#F59E0B',this)"></button>
+          <button class="swatch" data-color="#EF4444" style="background:#EF4444" onclick="setAccentColor('#EF4444',this)"></button>
+          <button class="swatch" data-color="#EC4899" style="background:#EC4899" onclick="setAccentColor('#EC4899',this)"></button>
+          <input type="color" id="customColor" title="Custom color" onchange="setAccentColor(this.value, null)"/>
+        </div>
+      </div>
+      <div class="custom-group">
+        <label><i class="fas fa-font"></i> Font Style</label>
+        <select id="fontSelect" onchange="setFont(this.value)">
+          <option value="'Syne', sans-serif">Syne (Default)</option>
+          <option value="'Georgia', serif">Georgia (Classic)</option>
+          <option value="'Courier New', monospace">Courier (Technical)</option>
+          <option value="'Trebuchet MS', sans-serif">Trebuchet (Modern)</option>
+        </select>
+      </div>
+      <div class="custom-group">
+        <button class="btn-download" onclick="downloadPDF()">
+          <i class="fas fa-file-pdf"></i> Download PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Builder Layout -->
+    <div class="builder-layout">
+      <!-- LEFT: FORM -->
+      <div class="form-panel">
+        <div class="form-card">
+          <div class="form-section-title"><i class="fas fa-user-circle"></i> Personal Info</div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload-area" id="photoUploadArea" onclick="document.getElementById('photoInput').click()">
+            <div class="photo-preview" id="photoPreview">
+              <i class="fas fa-camera"></i>
+              <span>Upload Photo</span>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)"/>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label><i class="fas fa-user"></i> Full Name</label>
+              <input type="text" id="fullName" placeholder="e.g. Alex Johnson" oninput="updatePreview()" />
+            </div>
+            <div class="input-group">
+              <label><i class="fas fa-briefcase"></i> Job Title</label>
+              <input type="text" id="jobTitle" placeholder="e.g. Senior Developer" oninput="updatePreview()"/>
+            </div>
+            <div class="input-group">
+              <label><i class="fas fa-envelope"></i> Email</label>
+              <input type="email" id="email" placeholder="alex@email.com" oninput="updatePreview()"/>
+            </div>
+            <div class="input-group">
+              <label><i class="fas fa-phone"></i> Phone</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000" oninput="updatePreview()"/>
+            </div>
+            <div class="input-group full-width">
+              <label><i class="fas fa-map-marker-alt"></i> Location</label>
+              <input type="text" id="location" placeholder="New York, NY" oninput="updatePreview()"/>
+            </div>
+          </div>
+
+          <div class="form-section-title"><i class="fas fa-align-left"></i> Summary</div>
+          <div class="input-group">
+            <textarea id="summary" placeholder="Write a short professional summary..." rows="3" oninput="updatePreview()"></textarea>
+          </div>
+
+          <div class="form-section-title"><i class="fas fa-tools"></i> Skills</div>
+          <!-- Multi-skill tag input -->
+          <div class="skill-input-area">
+            <div class="skill-tags-display" id="skillTagsDisplay"></div>
+            <div class="skill-input-row">
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="text" id="skillInput" placeholder="Type a skill and press Enter..." onkeydown="handleSkillKeydown(event)" />
+              </div>
+              <button class="btn-add-skill" onclick="addSkillFromInput()"><i class="fas fa-plus"></i> Add</button>
+            </div>
+          </div>
+
+          <div class="form-section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+          <div id="educationContainer">
+            <div class="entry-block" id="edu-0">
+              <div class="form-grid">
+                <div class="input-group">
+                  <label><i class="fas fa-university"></i> Institution</label>
+                  <input type="text" class="edu-inst" placeholder="MIT" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-book"></i> Degree</label>
+                  <input type="text" class="edu-degree" placeholder="B.Sc. Computer Science" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-calendar-alt"></i> Year</label>
+                  <input type="text" class="edu-year" placeholder="2018 – 2022" oninput="updatePreview()"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+
+          <div class="form-section-title"><i class="fas fa-building"></i> Work Experience</div>
+          <div id="experienceContainer">
+            <div class="entry-block" id="exp-0">
+              <div class="form-grid">
+                <div class="input-group">
+                  <label><i class="fas fa-building"></i> Company</label>
+                  <input type="text" class="exp-company" placeholder="Google" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-id-badge"></i> Role</label>
+                  <input type="text" class="exp-role" placeholder="Software Engineer" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-calendar"></i> Duration</label>
+                  <input type="text" class="exp-duration" placeholder="Jan 2022 – Present" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group full-width">
+                  <label><i class="fas fa-list-ul"></i> Description</label>
+                  <textarea class="exp-desc" placeholder="Describe your responsibilities and achievements..." rows="2" oninput="updatePreview()"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addExperience()"><i class="fas fa-plus"></i> Add Experience</button>
+
+          <div class="form-section-title"><i class="fas fa-code"></i> Projects</div>
+          <div id="projectsContainer">
+            <div class="entry-block" id="proj-0">
+              <div class="form-grid">
+                <div class="input-group">
+                  <label><i class="fas fa-project-diagram"></i> Project Name</label>
+                  <input type="text" class="proj-name" placeholder="Portfolio Website" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-link"></i> URL (optional)</label>
+                  <input type="text" class="proj-url" placeholder="github.com/you/project" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group full-width">
+                  <label><i class="fas fa-info-circle"></i> Description</label>
+                  <textarea class="proj-desc" placeholder="Brief project description..." rows="2" oninput="updatePreview()"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addProject()"><i class="fas fa-plus"></i> Add Project</button>
+
+          <!-- ===== SOCIAL MEDIA LINKS ===== -->
+          <div class="form-section-title"><i class="fas fa-share-alt"></i> Social Media & Links</div>
+          <p class="ref-hint">Add your online profiles. Only filled links will appear on your resume.</p>
+          <div class="social-grid">
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#0077B5;"><i class="fab fa-linkedin-in"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#1DA1F2;"><i class="fab fa-twitter"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-twitter" placeholder="twitter.com/yourhandle" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#1877F2;"><i class="fab fa-facebook-f"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-facebook" placeholder="facebook.com/yourprofile" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#333;"><i class="fab fa-github"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-github" placeholder="github.com/yourusername" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#FC6D26;"><i class="fab fa-gitlab"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-gitlab" placeholder="gitlab.com/yourusername" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#FF0000;"><i class="fab fa-youtube"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-youtube" placeholder="youtube.com/@yourchannel" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#E4405F;"><i class="fab fa-instagram"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-instagram" placeholder="instagram.com/yourhandle" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+            <div class="social-input-row">
+              <span class="social-icon-badge" style="background:#0A66C2;"><i class="fas fa-globe"></i></span>
+              <div class="input-group" style="flex:1;margin:0;">
+                <input type="url" id="social-website" placeholder="yourportfolio.com" oninput="updatePreview()"/>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ===== ACHIEVEMENTS & CERTIFICATES ===== -->
+          <div class="form-section-title"><i class="fas fa-trophy"></i> Achievements & Certificates</div>
+          <p class="ref-hint">Add certifications, awards, or achievements. They will appear on your resume.</p>
+          <div id="achievementsContainer">
+            <div class="entry-block" id="ach-0">
+              <div class="form-grid">
+                <div class="input-group">
+                  <label><i class="fas fa-certificate"></i> Title / Award Name</label>
+                  <input type="text" class="ach-title" placeholder="AWS Certified Developer" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-building"></i> Issuing Organization</label>
+                  <input type="text" class="ach-org" placeholder="Amazon Web Services" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-calendar-alt"></i> Date / Year</label>
+                  <input type="text" class="ach-date" placeholder="March 2024" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-link"></i> Certificate URL (optional)</label>
+                  <input type="url" class="ach-url" placeholder="https://credential.link" oninput="updatePreview()"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addAchievement()"><i class="fas fa-plus"></i> Add Achievement</button>
+
+          <!-- ===== REFERENCES SECTION ===== -->
+          <div class="form-section-title"><i class="fas fa-address-card"></i><span class="gradient-text">Reference</span> </div>
+          <p class="ref-hint">Add 1–4 professional references. They will appear on your resume.</p>
+          <div id="referencesContainer">
+            <div class="entry-block" id="ref-0">
+              <div class="form-grid">
+                <div class="input-group">
+                  <label><i class="fas fa-user-tie"></i> Reference Name</label>
+                  <input type="text" class="ref-name" placeholder="Jane Smith" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-briefcase"></i> Job Title</label>
+                  <input type="text" class="ref-title" placeholder="Engineering Manager" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-building"></i> Company</label>
+                  <input type="text" class="ref-company" placeholder="Google" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-envelope"></i> Email</label>
+                  <input type="email" class="ref-email" placeholder="jane@company.com" oninput="updatePreview()"/>
+                </div>
+                <div class="input-group">
+                  <label><i class="fas fa-phone"></i> Phone</label>
+                  <input type="tel" class="ref-phone" placeholder="+1 (555) 000-0000" oninput="updatePreview()"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="refWarning" class="ref-warning" style="display:none;"><i class="fas fa-exclamation-triangle"></i> Maximum 4 references allowed.</div>
+          <button class="btn-add" onclick="addReference()"><i class="fas fa-plus"></i> Add Reference</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: PREVIEW -->
+      <div class="preview-panel">
+        <div class="preview-sticky">
+          <div class="preview-label">
+            <i class="fas fa-eye"></i> <span class="gradient-text">Live Preview</span>
+            <span class="preview-badge" id="currentTemplateBadge">Modern</span>
+          </div>
+          <div class="preview-container" id="resumePreview">
+            <!-- Preview rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon"><i class="fas fa-file-alt"></i></span>
+        <span>Smart<strong><span class="gradient-text">Resume</span></strong></span>
+      </div>
+      <p class="footer-tagline">Build your future, one resume at a time.</p>
+    </div>
+    
+
+    <div class="footer-author-block">
+      <!-- <div class="footer-author-avatar"><i class="fas fa-user"></i></div> -->
+      <div class="footer-credit">
+       <i> Designed and Developed by <a href="#" class="footer-credit-name"><span  class="gradient-text">Nafisa Tabassum Nusrat</span></a></i>.
+        <br>
+        <br> 
+        <strong><i>Front-End <span class="gradient-text"> Web Developer</span> </i></strong>
+      </div>
+      <div class="footer-author-info">
+        <!-- <span class="footer-author-name"><span class="gradient-text">Nafisa Tabassum Nusrat</span></span> -->
+      </div>
+    </div>
+
+
+    <div class="footer-socials">
+      <a href="https://github.com/nafisatabassumnusrat" class="footer-social-link github">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/nafisa-tabassum-nusrat-57134721a/" class="footer-social-link linkedin">
+        <i class="fab fa-linkedin-in"></i> LinkedIn
+      </a>
+    </div>
+
+    <div class="footer-copyright">
+      &copy; 2026 Nafisa Tabassum Nusrat &mdash; All Rights Reserved
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
